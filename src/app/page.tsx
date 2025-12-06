@@ -1,66 +1,100 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { DetailedHTMLProps, HTMLAttributes } from 'react';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
+      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+        <h1 className="text-gradient" style={{ fontSize: '4rem', fontWeight: '800', marginBottom: '1rem' }}>FlareHorizon</h1>
+        <p style={{ color: 'var(--text-dim)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>
+          The unified protocol for risk, liquidity, yield, and truth.
+          Powered by Flare Network.
+        </p>
+      </div>
+
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+        gap: '2rem',
+        width: '100%',
+        maxWidth: '1200px'
+      }}>
+
+        <AppCard
+          title="FlareGuard"
+          description="Instant flight insurance. automatic payouts triggered by FTSO data."
+          href="/flareguard"
+          icon="✈️"
+          color="#FF6B6B"
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <AppCard
+          title="Omni-Collateral"
+          description="Zero-bridge lending. Prove your BTC funds via FDC and borrow USD."
+          href="/omni-collateral"
+          icon="₿"
+          color="#F7931A"
+        />
+
+        <AppCard
+          title="Auto-Pilot"
+          description="AI-driven yield aggregator. Automate claims and compounding."
+          href="/autopilot"
+          icon="🤖"
+          color="#4ECCA3"
+        />
+
+        <AppCard
+          title="Truth Market"
+          description="Cross-chain prediction market verified by Flare Data Connector."
+          href="/prediction"
+          icon="🔮"
+          color="#A64AC9"
+        />
+      </div>
+    </main>
+  );
+}
+
+interface AppCardProps {
+  title: string;
+  description: string;
+  href: string;
+  icon: string;
+  color: string;
+}
+
+function AppCard({ title, description, href, icon, color }: AppCardProps) {
+  return (
+    <Link href={href} style={{ textDecoration: 'none' }}>
+      <div className="glass-panel" style={{
+        padding: '2rem',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'transform 0.2s',
+        cursor: 'pointer'
+      }}>
+        <div style={{
+          fontSize: '3rem',
+          marginBottom: '1rem',
+          background: `rgba(255,255,255,0.05)`,
+          width: '80px',
+          height: '80px',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: color
+        }}>
+          {icon}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: color }}>{title}</h2>
+        <p style={{ color: 'var(--text-dim)', lineHeight: '1.6' }}>{description}</p>
+        <div style={{ marginTop: 'auto', paddingTop: '1.5rem', display: 'flex', alignItems: 'center', color: 'white', fontWeight: 'bold' }}>
+          Launch App <span style={{ marginLeft: '0.5rem' }}>→</span>
         </div>
-      </main>
-    </div>
+      </div>
+    </Link>
   );
 }
