@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# FlareHorizon 
 
-First, run the development server:
+**The Unified Protocol for Risk, Liquidity, Yield, and Truth on Flare.**
 
-```bash
+FlareHorizon is a unified "Super App" built for the Flare Network that combines four powerful DeFi primitives into a single, cohesive user experience. It leverages Flare's native protocols—**FTSO (Flare Time Series Oracle)**, **FDC (Flare Data Connector)**, and **State Connector**—to enable trustless, data-driven financial applications.
+
+## 🚀 Modules
+
+### 1. FlareGuard (Flight Insurance) ✈️
+**Problem:** Traditional flight insurance is slow, bureaucratic, and relies on manual claims.
+**Solution:** A parametric insurance protocol.
+**How it works:**
+- Users buy a policy for a specific flight.
+- The smart contract triggers an FDC attestation request to verify flight status from trusted APIs.
+- If a delay >45m is confirmed, the payout is **automatic**.
+
+### 2. Omni-Collateral (Bitcoin Lending) ₿
+**Problem:** Bitcoin holders want liquidity without wrapping/bridging to Ethereum-compatible chains (risk of bridge hacks).
+**Solution:** Non-custodial lending using native Bitcoin as collateral.
+**How it works:**
+- Borrowers prove they hold BTC on the Bitcoin network using the FDC.
+- The protocol verifies the proof and issues a stablecoin loan on Flare.
+- If the BTC moves (collateral withdrawn), the FDC detects it and liquidates the position.
+
+### 3. Auto-Pilot (Yield Aggregator) 🤖
+**Problem:** Maximizing yield requires constant manual claiming and re-staking (compounding).
+**Solution:** an AI-driven yield optimizer.
+**How it works:**
+- Users deposit funds (FLR, stablecoins).
+- "Strategies" automatically route funds to the highest yield (e.g., FTSO delegation).
+- A bot (keeper) calls `autoCompound()` to claim rewards and reinvest them periodically.
+
+### 4. Truth Market (Prediction Markets) 🔮
+**Problem:** Centralized betting sites can ban winners; decentralized ones often lack real-world resolution data.
+**Solution:** An FDC-verified prediction market.
+**How it works:**
+- Users bet on outcomes (e.g., "Will BTC > $100k?").
+- The market is resolved trustlessly using data attested by the FDC from web2 sources.
+
+## 🛠️ Tech Stack
+- **Frontend:** Next.js 15, React, Custom Glassmorphism CSS
+- **Smart Contracts:** Solidity v0.8.27
+- **Backend/Tooling:** Hardhat, Ethers.js
+- **Network:** Flare Network (Coston2 Testnet)
+
+## 📦 Installation
+
+1. Clone the repo:
+\`\`\`bash
+git clone https://github.com/imshubham22apr-gif/flare-project.git
+\`\`\`
+
+2. Install dependencies:
+\`\`\`bash
+npm install
+cd backend && npm install
+\`\`\`
+
+3. Run local frontend:
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Compile contracts:
+\`\`\`bash
+cd backend
+npx hardhat compile
+\`\`\`
