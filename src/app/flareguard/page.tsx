@@ -1,17 +1,23 @@
+"use client";
+import { Navbar } from '@/components/Navbar';
+import { GlassCard } from '@/components/GlassCard';
+import { Button } from '@/components/Button';
 import Link from 'next/link';
 
 export default function FlareGuard() {
     return (
         <div style={{ minHeight: '100vh', padding: '2rem' }}>
-            <header style={{ display: 'flex', alignItems: 'center', marginBottom: '3rem' }}>
-                <Link href="/" style={{ color: 'var(--text-dim)', marginRight: '1rem', display: 'flex', alignItems: 'center' }}>
-                    ← Back
-                </Link>
-                <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>FlareGuard ✈️</h1>
-            </header>
+            <Navbar
+                title="FlareGuard"
+                icon="✈️"
+                links={[
+                    { label: "Dashboard", href: "/flareguard" },
+                    { label: "My Policies", href: "/flareguard/claims" }
+                ]}
+            />
 
             <main style={{ maxWidth: '800px', margin: '0 auto' }}>
-                <div className="glass-panel" style={{ padding: '3rem' }}>
+                <GlassCard padding="3rem" className="animate-fade-in">
                     <h2 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Flight Delay Protection</h2>
                     <p style={{ color: 'var(--text-dim)', marginBottom: '3rem' }}>
                         Powered by Flare FTSO & FDC. Get paid automatically if your flight is delayed by more than 45 minutes.
@@ -70,10 +76,10 @@ export default function FlareGuard() {
                         </div>
                     </div>
 
-                    <button className="btn-primary" style={{ width: '100%' }}>
+                    <Button style={{ width: '100%' }}>
                         Purchase Coverage
-                    </button>
-                </div>
+                    </Button>
+                </GlassCard>
             </main>
         </div>
     );
