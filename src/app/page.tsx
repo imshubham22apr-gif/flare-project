@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { DetailedHTMLProps, HTMLAttributes } from 'react';
+import { GlassCard } from '../components/GlassCard';
 
 export default function Home() {
   return (
     <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+      <div style={{ textAlign: 'center', marginBottom: '4rem', animation: 'fadeIn 1s ease-out' }}>
         <h1 className="text-gradient" style={{ fontSize: '4rem', fontWeight: '800', marginBottom: '1rem' }}>FlareHorizon</h1>
         <p style={{ color: 'var(--text-dim)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>
           The unified protocol for risk, liquidity, yield, and truth.
@@ -67,14 +67,17 @@ interface AppCardProps {
 function AppCard({ title, description, href, icon, color }: AppCardProps) {
   return (
     <Link href={href} style={{ textDecoration: 'none' }}>
-      <div className="glass-panel" style={{
-        padding: '2rem',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        transition: 'transform 0.2s',
-        cursor: 'pointer'
-      }}>
+      <GlassCard
+        padding='2rem'
+        style={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          transition: 'transform 0.2s',
+          cursor: 'pointer'
+        }}
+        className="hover-card"
+      >
         <div style={{
           fontSize: '3rem',
           marginBottom: '1rem',
@@ -85,7 +88,8 @@ function AppCard({ title, description, href, icon, color }: AppCardProps) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: color
+          color: color,
+          boxShadow: `0 0 20px ${color}20`
         }}>
           {icon}
         </div>
@@ -94,7 +98,7 @@ function AppCard({ title, description, href, icon, color }: AppCardProps) {
         <div style={{ marginTop: 'auto', paddingTop: '1.5rem', display: 'flex', alignItems: 'center', color: 'white', fontWeight: 'bold' }}>
           Launch App <span style={{ marginLeft: '0.5rem' }}>→</span>
         </div>
-      </div>
+      </GlassCard>
     </Link>
   );
 }
